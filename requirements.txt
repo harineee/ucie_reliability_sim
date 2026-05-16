@@ -1,0 +1,8 @@
+# Core analytical / simulation deps (always required)
+numpy>=1.24
+matplotlib>=3.7
+scipy>=1.10
+
+# Interactive dashboard (only needed for `streamlit run app.py`)
+streamlit>=1.30
+plotly>=5.18

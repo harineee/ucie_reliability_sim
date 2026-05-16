@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the companion paper below."
+title: "UCIe Reliability Simulator"
+type: software
+authors:
+  - family-names: "Iyar"
+    given-names: "Harini G"
+    affiliation: "R. V. College of Engineering, Bengaluru"
+  - family-names: "Nayak"
+    given-names: "Sagar"
+    affiliation: "ARM Embedded Technologies, Bengaluru"
+  - family-names: "Jatti"
+    given-names: "Anand"
+    affiliation: "R. V. College of Engineering, Bengaluru"
+repository-code: "https://github.com/harineee/ucie_reliability_sim"
+license: MIT
+keywords:
+  - UCIe
+  - chiplet
+  - die-to-die interconnect
+  - reliability
+  - CRC
+  - forward error correction
+  - Monte Carlo simulation
+
+preferred-citation:
+  type: article
+  title: "Error Detection and Correction in UCIe Chiplet Interconnects: A Comprehensive Survey"
+  authors:
+    - family-names: "Iyar"
+      given-names: "Harini G"
+    - family-names: "Nayak"
+      given-names: "Sagar"
+    - family-names: "Jatti"
+      given-names: "Anand"
+  journal: "IEEE Access"
+  year: 2026
+  volume: 14

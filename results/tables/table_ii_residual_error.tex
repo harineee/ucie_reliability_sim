@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Per-flit undetected-error bound per UCIe flit format, derived from equation~(4) of the survey paper. Effective CRC widths are upper bounds (Table~\ref{tab:flit_formats}); true CRC widths from the UCIe specification should replace these once the per-format header/CRC split is confirmed.}
+\label{tab:residual_error}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrcc}
+\toprule
+Format & Payload & Total & $L_{\rm flit}$ & $w_{\rm CRC}$ & $P_{\rm ue}$@$10^{-12}$ & $P_{\rm ue}$@$10^{-15}$ \\
+       & (B)     & (B)   & (b)             & (b)             &                       &                       \\
+\midrule
+Fmt1\_Raw64B & 64 & 64 & 512 & 0 (raw) & n/a & n/a \\
+Fmt2\_68B & 64 & 68 & 544 & 16 & $8.3\!\times\!10^{-15}$ & $8.3\!\times\!10^{-18}$ \\
+Fmt3\_256B\_EH & 240 & 256 & 2048 & 32 & $4.8\!\times\!10^{-19}$ & $4.8\!\times\!10^{-22}$ \\
+Fmt4\_256B\_SH & 240 & 256 & 2048 & 32 & $4.8\!\times\!10^{-19}$ & $4.8\!\times\!10^{-22}$ \\
+Fmt5\_256B\_LO & 236 & 256 & 2048 & 64 & $1.1\!\times\!10^{-28}$ & $1.1\!\times\!10^{-31}$ \\
+Fmt6\_256B\_LOO & 250 & 256 & 2048 & 16 & $3.1\!\times\!10^{-14}$ & $3.1\!\times\!10^{-17}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

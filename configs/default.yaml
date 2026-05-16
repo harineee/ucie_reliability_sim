@@ -1,0 +1,58 @@
+# UCIe Reliability Simulator — default configuration
+#
+# These are the parameters used to produce every figure and table in the
+# companion paper. Override any value on the command line by passing
+# --override key=value to run_all.py (not yet wired) or by editing the
+# corresponding experiment script under experiments/.
+#
+# Units:
+#   bits per flit:           bits
+#   times:                   seconds (sim) or nanoseconds (link-level)
+#   BERs:                    dimensionless per-bit probabilities
+#   temperatures:            kelvin
+
+link:
+  L_flit_bits: 2048              # 256-byte UCIe flit
+  w_crc_default: 128             # effective CRC width for Fmt 3 / Fmt 4
+  N_data_lanes: 64               # data lanes on one UCIe-A module
+  flit_period_ns: 4.0            # @ 64 GT/s on 64 lanes, 1 flit = 4 ns
+  rt_latency_ns: 4.0             # one-hop UCIe round-trip
+  fec_decode_latency_ns: 2.0     # PCIe-6-style RS decode
+
+channel:
+  uniform:
+    description: "Bernoulli channel, independent bit errors"
+
+  gilbert_elliott:
+    p_good_bad: 0.001            # P(G -> B) per flit
+    p_bad_good: 0.05             # P(B -> G) per flit, mean burst ~20 flits
+    burst_amplification: 10.0    # BER multiplier while in B state
+
+  thermal_drift:
+    ber0: 1.0e-12                # cold-start raw BER target
+    alpha_per_K: 0.20            # exponential drift coefficient
+    dT_rate_K_per_s: 3.0         # 3 K/s warm-up gradient
+    recal_intervals_s: [1.0e9, 1.0, 0.1]   # never / 1 s / 100 ms
+
+fec:
+  family: "RS-GF256-3way"
+  n_symbols: 256                 # codeword length in symbols
+  parity_symbols: 6              # per interleave
+  interleave: 3
+  flit_bytes: 240                # payload covered by FEC
+
+lane_repair:
+  N_data_lanes: 64
+  spare_lane_range: [0, 12]      # sweep range (inclusive)
+  p_defect_grid:
+    - 1.0e-4                     # UCIe-A microbumps
+    - 1.0e-3                     # UCIe-S / aggressive UCIe-A
+    - 1.0e-2                     # stressed UCIe-3D hybrid bonds
+  mc_trials: 200000
+
+monte_carlo:
+  fig_a_n_flits: 300000          # retry rate vs BER
+  fig_b_n_flits: 100000          # latency overhead
+  fig_e_duration_s: 5.0          # thermal drift trace length
+
+random_seed: 20260516            # cf. paper submission date
